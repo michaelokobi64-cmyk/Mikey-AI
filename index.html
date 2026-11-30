@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf4ff">
+  <meta name="description" content="Mikey's AI — an accessible voice-first assistant.">
+  <title>Mikey's AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Mikey's AI home">
+        <span class="brand-mark">M</span>
+        <span><strong>MIKEY'S</strong><small>AI ASSISTANT</small></span>
+      </a>
+
+      <button class="new-chat" id="newChatButton" type="button">
+        <span aria-hidden="true">＋</span> New conversation
+      </button>
+
+      <nav class="nav-links">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-item active" type="button" data-view="chat"><span>⌂</span> Assistant</button>
+        <button class="nav-item" type="button" data-view="search"><span>⌕</span> Web search</button>
+        <button class="nav-item" type="button" data-view="accessibility"><span>◉</span> Accessibility</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="status-dot" id="connectionDot"></span>
+          <div><strong id="connectionTitle">Demo mode</strong><small id="connectionText">Add API keys to enable AI</small></div>
+        </div>
+        <button class="nav-item" id="settingsButton" type="button"><span>⚙</span> Settings</button>
+        <div class="profile">
+          <div class="avatar">M</div>
+          <div><strong>Mikey's Place</strong><small>Personal assistant</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Open menu" type="button">☰</button>
+        <div class="topbar-title"><span class="live-indicator"></span><span id="headerTitle">AI Assistant</span></div>
+        <div class="topbar-actions">
+          <span class="privacy-label">Your conversations stay in this browser</span>
+          <button class="icon-button" id="themeButton" type="button" aria-label="Switch colour theme" title="Switch theme">☼</button>
+        </div>
+      </header>
+
+      <section class="content" id="chatView">
+        <div class="welcome-block" id="welcomeBlock">
+          <div class="orb-wrap"><div class="orb"><span>✦</span></div></div>
+          <p class="eyebrow">YOUR EVERYDAY AI COMPANION</p>
+          <h1>Good day. I'm <span>Mikey.</span></h1>
+          <p class="welcome-copy">Ask a question, explore an idea, or tell me what you need. You can type or use your voice.</p>
+          <div class="suggestions" aria-label="Suggested prompts">
+            <button class="suggestion" type="button" data-prompt="Explain how the internet works in simple terms."><span>✧</span> Explain something</button>
+            <button class="suggestion" type="button" data-prompt="Give me three ideas for a small student project."><span>⌘</span> Brainstorm ideas</button>
+            <button class="suggestion" type="button" data-prompt="Help me create a simple plan for learning web development."><span>▤</span> Make a learning plan</button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
+        <div class="typing hidden" id="typingIndicator"><span></span><span></span><span></span><small>Mikey is thinking</small></div>
+
+        <div class="composer-wrap">
+          <div class="voice-status" id="voiceStatus" role="status">Voice assistant is off. Select the microphone to enable it.</div>
+          <form class="composer" id="chatForm">
+            <label class="sr-only" for="messageInput">Message Mikey</label>
+            <textarea id="messageInput" rows="1" placeholder="Message Mikey..." maxlength="4000"></textarea>
+            <div class="composer-tools">
+              <span class="input-hint">Enter to send · Shift + Enter for a new line</span>
+              <div class="composer-actions">
+                <button class="mic-button" id="micButton" type="button" aria-label="Enable voice assistant" title="Enable voice assistant">🎙</button>
+                <button class="send-button" type="submit" aria-label="Send message">↑</button>
+              </div>
+            </div>
+          </form>
+          <p class="disclaimer">Mikey can make mistakes. Check important information with reliable sources.</p>
+        </div>
+      </section>
+
+      <section class="content utility-view hidden" id="searchView">
+        <div class="utility-heading"><p class="eyebrow">DISCOVER THE WEB</p><h1>What would you like to <span>find?</span></h1><p>Search for current information and useful websites.</p></div>
+        <form id="searchForm" class="search-form"><input id="searchInput" type="search" placeholder="Search the web..." aria-label="Search the web"><button type="submit">Search ↗</button></form>
+        <div id="searchResults" class="search-results" aria-live="polite"></div>
+      </section>
+
+      <section class="content utility-view hidden" id="accessibilityView">
+        <div class="utility-heading"><p class="eyebrow">MADE TO BE MORE ACCESSIBLE</p><h1>Use Mikey <span>your way.</span></h1><p>Voice features work best in a supported browser such as desktop Chrome or Edge, with microphone permission enabled.</p></div>
+        <div class="settings-grid">
+          <article class="setting-card"><div class="setting-icon">🎙</div><h3>Hands-free voice</h3><p>Enable the microphone once, then say “Mikey listen” to activate and “Mikey stop listening” to pause voice replies.</p><button class="secondary-button" id="accessibilityMicButton" type="button">Enable voice</button></article>
+          <article class="setting-card"><div class="setting-icon">◐</div><h3>Colour themes</h3><p>Switch between a light blue-and-white theme and a dark red-and-black theme.</p><button class="secondary-button" id="accessibilityThemeButton" type="button">Switch theme</button></article>
+          <article class="setting-card"><div class="setting-icon">⌨</div><h3>Keyboard support</h3><p>Use Tab to move between controls, Enter or Space to activate buttons, and Escape to close the mobile menu.</p><span class="feature-note">Available by default</span></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close settings">×</button></form>
+    <p class="eyebrow">PREFERENCES</p><h2>Settings</h2>
+    <p>Theme and voice controls are available here. AI and web search are enabled by adding server-side API keys in Vercel.</p>
+    <div class="settings-row"><div><strong>Colour theme</strong><small>Switch between light and dark</small></div><button class="secondary-button" id="dialogThemeButton" type="button">Switch theme</button></div>
+    <div class="settings-row"><div><strong>Voice assistant</strong><small>Enable microphone access</small></div><button class="secondary-button" id="dialogMicButton" type="button">Enable voice</button></div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
